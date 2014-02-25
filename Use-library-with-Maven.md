@@ -1,8 +1,9 @@
-Maven 3.0.4 or later required for maven-android-plugin.
-More infomation to build Android application with Maven, See the 'maven-android-plugin' project's wiki. http://code.google.com/p/maven-android-plugin/wiki/GettingStarted
+**Maven 3.1.1 or later required for maven-android-plugin.**
+
+More information to build Android application with Maven, See the ['maven-android-plugin' project's wiki](http://code.google.com/p/maven-android-plugin/wiki/GettingStarted).
 
 - Create new Maven project with Eclipse
-- Install "Android 3.1" dependency with maven, using this tool: https://github.com/mosabua/maven-android-sdk-deployer
+- Install "Android 3.1" dependency with maven, using the [Maven Android SDK deployer](https://github.com/mosabua/maven-android-sdk-deployer).
 - Edit `pom.xml` file for the created project, like below. (See also Sample Project's `pom.xml` file).
 
 ```xml
