@@ -1,21 +1,44 @@
-- Provides USB MIDI driver as the same iterface as `javax.sound.midi` package.
-- Android applications can not include the package name starts with `javax.`. So, this project uses `jp.kshoji.javax.sound.midi`.
+- Provides USB MIDI driver as the same interface as `javax.sound.midi` package.
+- Android applications can not include the package name starts with `javax.`. So, this project uses `jp.kshoji.javax.sound.midi` instead of the `javax.sound.midi`.
+
+Supporting APIs
+===============
+
+- javax.sound.midi.MidiSystem
+- javax.sound.midi.Receiver
+- javax.sound.midi.Transmitter
+- javax.sound.midi.MidiEvent
+- javax.sound.midi.MidiMessage
+    - MetaMessage, ShortMessage, SysexMessage
+- javax.sound.midi.Sequencer
+    - Sequence, Track, MidiFileFormat
+
+Unsupported APIs
+================
+
+Methods related these classes are **not supported**.
+
+- javax.sound.midi.Soundbank
+- javax.sound.midi.Synthesizer
+
+Time-stamping for real-time events is not supported. 
+- `Receiver#send(MidiMessage message, long timeStamp)` method's `timeStamp` argument is **always ignored**. (When called by the library, `timeStamp` will be set as -1).
 
 How to use
 ==========
 
 Almost same as using the original `javax.sound.midi` except below.
-- Applcation need to call...
+- Application need to call...
     - `MidiSystem.initialize(Context)` on starting to use MIDI.
     - `MidiSystem.terminate()` on finishing to use MIDI.
-- MidiSystem can attach `OnMidiSystemEventListener` to receive new device notifications.
+- `MidiSystem` can attach `OnMidiSystemEventListener` to detect new device connections.
 
 Usage examples
 --------------
 
-- Initialize library 
-    - `MidiSystem.initialize(Context)` may called at `Activity#onCreate()` , or somewhere.
-    - Then, application starts device polling.
+### Initialize library
+- `MidiSystem.initialize(Context)` may called at `Activity#onCreate()` , or somewhere.
+- Then, application starts device polling.
 
 ```java
 @Override
@@ -26,6 +49,20 @@ protected void onCreate() {
 }
 ```
 
+###  Finish using library
+- `MidiSystem.terminate()` may called at `Activity#onDestroy()`;
+- This method closes all unclosed devices, and the application ends device polling.
+
+```java
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+
+    MidiSystem.terminate();
+}
+```
+
+### Using MidiDevice (Receiver, Transmitter)
 - Get `MidiDevice.Info` instances from `MidiSystem`.
 - Get `MidiDevice` instance from `MidiSystem`.
 - Open the device.
@@ -39,71 +76,93 @@ if (informations != null && informations.length > 0) {
     try {
         device.open();
     } catch (MidiUnavailableException mue) {
-        // TODO
+        // TODO some treatment for mue
     }
 }
 ```
-- Using `MidiDevice`
-    - Get `Receiver` / `Transmitter` instance from `MidiDevice`
-    - Receiver can send `MidiMessage`.
-    - Transmitter can attach a `Receiver` instance, and can receive `MidiMessage` with `send(MidiMessage)` method.
+
+- Get `Receiver` / `Transmitter` instance from `MidiDevice`
+- Receiver can send `MidiMessage`.
 
 ```java
-try {
-    // get the receiver
-    Receiver receiver = device.getReceiver();
-    // send something..
-    receiver.send(new ShortMessage());
+// get the receiver
+Receiver receiver = device.getReceiver();
 
-    // get the transmitter
-    Transmitter transmitter = device.getTransmitter();
-    // start to receive
-    transmitter.setReceiver(new Receiver() {
-        void send(MidiMessage message, long timeStamp) {
-            Log.i("MIDI", "received:" + Arrays.toString(message.getMessage()));
-        }
-
-        void close() {
-            Log.i("MIDI", "transmitter closed");
-        }
-    });
-} catch (MidiUnavailableException mue) {
-    // TODO
-}
+// send something..
+receiver.send(new ShortMessage());
 ```
+
+- Transmitter can attach a `Receiver` instance, and can receive `MidiMessage` with `send(MidiMessage)` method.
+
+```java
+// get the transmitter
+Transmitter transmitter = device.getTransmitter();
+// start to receive
+transmitter.setReceiver(new Receiver() {
+    void send(MidiMessage message, long timeStamp) {
+        // handling the event
+        Log.i("MIDI", "received:" + Arrays.toString(message.getMessage()));
+    }
+
+    void close() {
+        // do nothing
+    }
+});
+```
+
 - clean up `MidiDevice` instance
 
 ```java
 device.close();
 ```
-- Finish using `MidiSystem`
-    - `MidiSystem.terminate()` may called at `Activity#onDestroy()`;
-    - This method closes all unclosed devices, and the application ends device polling.
+
+### Playing Sequence
 
 ```java
-@Override
-protected void onDestroy() {
-    super.onDestroy();
+// get and open sequencer
+sequencer = MidiSystem.getSequencer();
+sequencer.open();
 
-    MidiSystem.terminate();
-}
+// read SMF
+FileInputStream inputStream = new FileInputStream(new File(root, "example.mid"));
+Sequence sequence = MidiSystem.getSequence(inputStream);
+inputStream.close();
+
+// play
+sequencer.setSequence(sequence);
+sequencer.start();
+```
+
+### Recording Sequence
+
+- Start a recording
+```java
+// get and open sequencer
+sequencer = MidiSystem.getSequencer();
+sequencer.open();
+
+// record
+sequencer.setSequence(new Sequence(Sequence.PPQ, 24));
+sequencer.setTickPosition(0);
+sequencer.startRecording();
+```
+
+- Finish the recording
+
+```java
+sequencer.stop();
+
+// save to SMF file
+StandardMidiFileWriter writer = new StandardMidiFileWriter();
+FileOutputStream outputStream = new FileOutputStream(new File(path, "saved.mid"));
+writer.write(sequencer.getSequence(), 1, outputStream);
+fos.flush();
+fos.close();
 ```
 
 Additional Function
 ===================
 - `UsbMidiReceiver`
     - `setCableId(int)` / `getCableId()` to set the cable ID. The default cable ID is 0.
-
-Unsupported APIs
-================
-
-Methods related these classes are **not supported**.
-
-- javax.sound.midi.MidiFileFormat
-- javax.sound.midi.Sequence
-- javax.sound.midi.Sequencer
-- javax.sound.midi.Soundbank
-- javax.sound.midi.Synthesizer
-
-Time-stamping is not supported. 
-- `Receiver#send(MidiMessage message, long timeStamp)` method's `timeStamp` argument is **always ignored**. (When called by the library, `timeStamp` will be set as -1).
+- `MidiSystem.MidiSystemUtils`
+    - `getReceivers()` / `getTransmitters()` can get all of the connected devices.
