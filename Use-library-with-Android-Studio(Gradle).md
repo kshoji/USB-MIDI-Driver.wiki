@@ -10,7 +10,8 @@ repositories {
 }
 
 dependencies {
-    compile 'jp.kshoji:midi-driver:0.0.1-SNAPSHOT:@aar'
+    // if you need the latest library, specify `0.0.2-SNAPSHOT` instead of `0.0.1`
+    compile 'jp.kshoji:midi-driver:0.0.1:@aar'
 }
 ```
 
@@ -20,6 +21,16 @@ dependencies {
 - Open terminal, and execute `git clone https://github.com/kshoji/USB-MIDI-Driver`.
 - Wait a moment for downloading. Then, you can see the `USB-MIDI-Driver` directory.
 - Select Android Studio's `Import Project...` menu, and choose the `USB-MIDI-Driver` directory.
+
+### Update the snapshot
+
+Execute this on the command line, at `USB-MIDI-Driver/MIDIDriver` directory.
+```
+../gradlew uploadArchives
+```
+
+This will update **local file repository**, it doesn't send any files.<br />
+Then, xml and apklib files are generated in `snapshots` directory. Commit these and push to the repository.
 
 ### Execute gradle manually
 
