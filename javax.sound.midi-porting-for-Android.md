@@ -12,14 +12,13 @@ Supporting APIs
     - MetaMessage, ShortMessage, SysexMessage
 - javax.sound.midi.Sequencer
     - Sequence, Track, MidiFileFormat
+- javax.sound.midi.Soundbank
+    - interface only, no implementation class included.
+- javax.sound.midi.Synthesizer
+    - interface only, no implementation class included.
 
 Unsupported APIs
 ================
-
-Methods related these classes are **not supported**.
-
-- javax.sound.midi.Soundbank
-- javax.sound.midi.Synthesizer
 
 Time-stamping for real-time events is not supported. 
 - `Receiver#send(MidiMessage message, long timeStamp)` method's `timeStamp` argument is **always ignored**. (When called by the library, `timeStamp` will be set as -1).
@@ -27,7 +26,7 @@ Time-stamping for real-time events is not supported.
 How to use
 ==========
 
-Almost same as using the original `javax.sound.midi` except below.
+Almost same as using the original `javax.sound.midi` **except below**.
 - Application need to call...
     - `MidiSystem.initialize(Context)` on starting to use MIDI.
     - `MidiSystem.terminate()` on finishing to use MIDI.
