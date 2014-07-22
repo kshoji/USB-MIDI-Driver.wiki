@@ -24,3 +24,4 @@ USB MIDI Devices
 - Roland GAIA SH-01 (VA synthesizer)
 - M-Audio Fast Track Pro (MIDI Interface) 
 - KORG nanoKEY2 (Keyboard)
+- CME Xkey (Keyboard)
