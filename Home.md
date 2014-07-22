@@ -5,4 +5,4 @@ Table of contents.
 * [Tested devices](https://github.com/kshoji/USB-MIDI-Driver/wiki/Tested-devices)
 * [TroubleShooting on connecting an USB MIDI device](https://github.com/kshoji/USB-MIDI-Driver/wiki/TroubleShooting-on-connecting-an-USB-MIDI-device)
 * [javax.sound.midi porting for Android](https://github.com/kshoji/USB-MIDI-Driver/wiki/javax.sound.midi-porting-for-Android)
-
+* [Extracting a jar package from the library archive](https://github.com/kshoji/USB-MIDI-Driver/wiki/Extracting-a-jar-package-from-the-library-archive)
