@@ -2,8 +2,6 @@ How to use the library
 ======================
 
 ###Project setup
-* [Basic library usages](https://github.com/kshoji/USB-MIDI-Driver/blob/master/README.md)
-    * TODO move to the wiki.
 * [How to setup the library to the application](https://github.com/kshoji/USB-MIDI-Driver/wiki/How-to-setup-the-library-to-the-application)
 
 ###Event handling 
