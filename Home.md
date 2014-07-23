@@ -5,6 +5,7 @@ How to use the library
     * TODO move to the wiki.
 * [Using the library without extending Activity](https://github.com/kshoji/USB-MIDI-Driver/wiki/Using-the-library-without-extending-Activity)
 * [javax.sound.midi porting for Android](https://github.com/kshoji/USB-MIDI-Driver/wiki/javax.sound.midi-porting-for-Android)
+* [How to work with SMF](https://github.com/kshoji/USB-MIDI-Driver/wiki/How-to-work-with-SMF)
 
 Build with IDEs
 ===============
