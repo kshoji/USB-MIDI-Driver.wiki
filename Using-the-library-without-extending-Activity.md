@@ -1,7 +1,7 @@
 If the application's `Activity` already extended from the another Activity class, the `UsbMidiDriver` can be used to add USB MIDI functions to the application Activity.
 
 **Work in progress!**
-This class is currently available at [develop branch](https://github.com/kshoji/USB-MIDI-Driver/tree/develop).
+This class is currently available at [develop branch](https://github.com/kshoji/USB-MIDI-Driver/tree/develop) or the `0.0.2-SNAPSHOT` version.
 
 UsbMidiDriver class
 ===================
