@@ -31,7 +31,7 @@ Setup the project
         <dependency>
             <groupId>jp.kshoji</groupId>
             <artifactId>midi-driver</artifactId>
-            <version>0.0.1</version>
+            <version>0.0.3</version>
             <type>aar</type>
         </dependency>
         :
@@ -57,7 +57,7 @@ repositories {
 }
 
 dependencies {
-    compile 'jp.kshoji:midi-driver:0.0.1:@aar'
+    compile 'jp.kshoji:midi-driver:0.0.3:@aar'
 }
 ```
 
