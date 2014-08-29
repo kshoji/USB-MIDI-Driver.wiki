@@ -5,6 +5,8 @@
 repositories {
     maven {
         url 'https://github.com/kshoji/USB-MIDI-Driver/raw/master/MIDIDriver/snapshots'
+        // if you need the latest library, uncomment the line below and comment the line above.
+        // url 'https://github.com/kshoji/USB-MIDI-Driver/raw/develop/MIDIDriver/snapshots'
     }
     mavenCentral()
 }
