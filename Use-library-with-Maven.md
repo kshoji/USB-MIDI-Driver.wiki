@@ -18,7 +18,7 @@ More information to build Android application with Maven, See the ['maven-androi
         <dependency>
             <groupId>jp.kshoji</groupId>
             <artifactId>midi-driver</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.3</version>
             <type>aar</type>
         </dependency>
         
