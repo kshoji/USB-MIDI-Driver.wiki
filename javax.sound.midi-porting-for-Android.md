@@ -1,3 +1,5 @@
+# Now, this porting is moving into [javax.sound.midi for Android](https://github.com/kshoji/javax.sound.midi-for-Android) repository!
+
 - Provides USB MIDI driver as the same interface as `javax.sound.midi` package.
 - Android applications can not include the package name starts with `javax.`. So, this project uses `jp.kshoji.javax.sound.midi` instead of the `javax.sound.midi`.
 
