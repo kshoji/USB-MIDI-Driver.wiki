@@ -12,8 +12,9 @@ repositories {
 }
 
 dependencies {
-    // if you need the latest library, specify `0.0.4-SNAPSHOT` instead of `0.0.3`
-    compile 'jp.kshoji:midi-driver:0.0.3:@aar'
+    // if you need the latest library, specify `0.1.5-SNAPSHOT` instead of `0.1.4`
+    // check the latest release version with https://github.com/kshoji/USB-MIDI-Driver/releases/latest
+    compile 'jp.kshoji:midi-driver:0.1.4:@aar'
 }
 ```
 
