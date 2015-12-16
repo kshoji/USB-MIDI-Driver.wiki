@@ -31,7 +31,7 @@ Setup the project
         <dependency>
             <groupId>jp.kshoji</groupId>
             <artifactId>midi-driver</artifactId>
-            <version>0.0.3</version>
+            <version>0.1.4</version><!-- check the latest release version with https://github.com/kshoji/USB-MIDI-Driver/releases/latest -->
             <type>aar</type>
         </dependency>
         :
@@ -57,7 +57,8 @@ repositories {
 }
 
 dependencies {
-    compile 'jp.kshoji:midi-driver:0.0.3:@aar'
+    // check the latest release version with https://github.com/kshoji/USB-MIDI-Driver/releases/latest
+    compile 'jp.kshoji:midi-driver:0.1.4:@aar'
 }
 ```
 
