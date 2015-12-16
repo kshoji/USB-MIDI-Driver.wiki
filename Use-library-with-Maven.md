@@ -18,7 +18,7 @@ More information to build Android application with Maven, See the ['maven-androi
         <dependency>
             <groupId>jp.kshoji</groupId>
             <artifactId>midi-driver</artifactId>
-            <version>0.0.3</version>
+            <version>0.1.4</version><!-- check the latest release version with https://github.com/kshoji/USB-MIDI-Driver/releases/latest -->
             <type>aar</type>
         </dependency>
         
