@@ -8,6 +8,7 @@ Android
 - ASUS Nexus 7 (Android 4.2)
 - Samsung Galaxy S II (Android 4.0.4)
 - Samsung Galaxy Tab 7.7 (Android 4.0.4)
+- Samsung Galaxy J500 (Android 6.0.1)
 
 USB MIDI Devices
 ----------------
@@ -25,3 +26,4 @@ USB MIDI Devices
 - M-Audio Fast Track Pro (MIDI Interface) 
 - KORG nanoKEY2 (Keyboard)
 - CME Xkey (Keyboard)
+- Novation 61 MkII  (Keyboard)
