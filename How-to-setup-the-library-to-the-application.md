@@ -3,14 +3,14 @@ Instructions for using the library.
 Setup the project
 -----------------
 
-###Using raw source code:
+### Using raw source code:
 
 - Clone the library. Execute `git clone https://github.com/kshoji/USB-MIDI-Driver` on the terminal.
 - Import the library project into Eclipse workspace or Android Studio, and build it.
 - Create new Android Project. 
 - Add the library project to the project.
 
-###Using maven:
+### Using maven:
 
 - Edit the project's `pom.xml` file
     - Add a repository setting.
@@ -42,7 +42,7 @@ Setup the project
 </project>
 ```
 
-###Using Gradle(Android Studio):
+### Using Gradle(Android Studio):
 
 - Edit the project's `build.gradle` file
     - Add a repository setting.
