@@ -1,15 +1,15 @@
 How to use the library
 ======================
 
-###Project setup
+### Project setup
 * [How to setup the library to the application](https://github.com/kshoji/USB-MIDI-Driver/wiki/How-to-setup-the-library-to-the-application)
 
-###Event handling 
+### Event handling 
 * [MIDI event handling with AbstractMultipleMidiActivity](https://github.com/kshoji/USB-MIDI-Driver/wiki/MIDI-event-handling-with-AbstractMultipleMidiActivity)
 * [MIDI event handling with AbstractSingleMidiActivity](https://github.com/kshoji/USB-MIDI-Driver/wiki/MIDI-event-handling-with-AbstractSingleMidiActivity)
 * [Using the library without extending Activity](https://github.com/kshoji/USB-MIDI-Driver/wiki/Using-the-library-without-extending-Activity)
 
-###Utility usages
+### Utility usages
 * [javax.sound.midi porting for Android](https://github.com/kshoji/USB-MIDI-Driver/wiki/javax.sound.midi-porting-for-Android)
 * [How to work with SMF](https://github.com/kshoji/USB-MIDI-Driver/wiki/How-to-work-with-SMF)
 
